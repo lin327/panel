@@ -10,7 +10,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 PLACEHOLDER = re.compile(r":[A-Za-z][A-Za-z0-9_]*")
-HTML = re.compile(r"</?[A-Za-z][^>]*>")
+HTML = re.compile(r"</?(?:a|b|br|code|div|em|i|li|ol|p|pre|span|strong|u|ul)\b[^>]*>", re.IGNORECASE)
 
 
 def load(name: str) -> dict[str, str]:
